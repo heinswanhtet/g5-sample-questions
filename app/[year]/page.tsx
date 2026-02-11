@@ -2,7 +2,6 @@
 import { questionData } from "@/data/questions"
 import Image from "next/image"
 import { notFound } from "next/navigation"
-import { Download } from "lucide-react"
 
 // In Next.js 15, params is a Promise
 export default async function YearPage({
@@ -32,11 +31,15 @@ export default async function YearPage({
           </div> */}
 
           <div className="relative w-full">
-            <img
+            <Image
+              width={800}
+              height={800}
               src={src}
               alt={`Year ${year} - Image ${index + 1}`}
               className="w-full h-auto object-contain bg-gray-50"
-              loading={index < 5 ? "eager" : "lazy"}
+              // loading={index < 5 ? "eager" : "lazy"}
+              placeholder="blur"
+              blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
             />
           </div>
 
